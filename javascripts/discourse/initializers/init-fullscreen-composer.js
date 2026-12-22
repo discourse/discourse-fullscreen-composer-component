@@ -35,10 +35,7 @@ export default apiInitializer((api) => {
       );
     }
 
-    if (
-      !settings.fullscreen_for_new_topics &&
-      composer.model.draftKey === Composer.NEW_TOPIC_KEY
-    ) {
+    if (!settings.fullscreen_for_new_topics && composer.model.creatingTopic) {
       return;
     }
 

@@ -12,7 +12,7 @@ RSpec.describe "Fullscreen Composer" do
 
   it "opens replies in fullscreen on desktop" do
     topic_page.visit_topic(post.topic)
-    topic_page.click_reply_button
+    find(".topic-footer-main-buttons button.create").click
 
     expect(page).to have_css("#reply-control.fullscreen")
     expect(page).to have_css("html.fullscreen-composer")
@@ -42,7 +42,7 @@ RSpec.describe "Fullscreen Composer" do
     theme.save!
 
     topic_page.visit_topic(post.topic)
-    topic_page.click_reply_button
+    find(".topic-footer-main-buttons button.create").click
 
     expect(page).to have_css("#reply-control.fullscreen")
     expect(page).to have_css("html.fullscreen-composer")
