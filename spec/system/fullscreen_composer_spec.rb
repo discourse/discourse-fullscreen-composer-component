@@ -2,7 +2,7 @@
 
 RSpec.describe "Fullscreen Composer" do
   let!(:theme) { upload_theme_component }
-  fab!(:current_user, :user)
+  fab!(:current_user) { Fabricate(:user, refresh_auto_groups: true) }
   fab!(:post)
 
   let(:topic_page) { PageObjects::Pages::Topic.new }
@@ -14,7 +14,7 @@ RSpec.describe "Fullscreen Composer" do
     topic_page.visit_topic(post.topic)
     topic_page.click_reply_button
 
-    expect(composer).to be_opened
+    expect(page).to have_css("#reply-control.fullscreen")
     expect(page).to have_css("html.fullscreen-composer")
   end
 
@@ -22,7 +22,7 @@ RSpec.describe "Fullscreen Composer" do
     visit("/")
     find("#create-topic").click
 
-    expect(composer).to be_opened
+    expect(page).to have_css("#reply-control.fullscreen")
     expect(page).to have_css("html.fullscreen-composer")
   end
 
@@ -44,7 +44,7 @@ RSpec.describe "Fullscreen Composer" do
     topic_page.visit_topic(post.topic)
     topic_page.click_reply_button
 
-    expect(composer).to be_opened
+    expect(page).to have_css("#reply-control.fullscreen")
     expect(page).to have_css("html.fullscreen-composer")
   end
 
@@ -66,9 +66,10 @@ RSpec.describe "Fullscreen Composer" do
     current_user.user_option.update!(composition_mode: UserOption.composition_mode_types[:rich])
 
     visit("/")
+    expect(page).to have_css("#create-topic")
     find("body").send_keys("c")
 
-    expect(composer).to be_opened
+    expect(page).to have_css("#reply-control.fullscreen")
     expect(page).to have_css("#reply-control .ProseMirror")
     expect(page).to have_css("html.fullscreen-composer")
   end
